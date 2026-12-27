@@ -6,10 +6,10 @@
   "main": "electron/main.cjs",
   "scripts": {
     "dev:next": "next dev --port 3000",
-    "dev:electron": "wait-on http://localhost:3000 && NODE_ENV=development electron .",
+    "dev:electron": "wait-on http://localhost:3000 && NODE_ENV=development electron --no-sandbox .",
     "dev": "concurrently -k \"npm run dev:next\" \"npm run dev:electron\"",
     "build": "next build",
-    "start": "npm run build && electron .",
+    "start": "npm run build && electron --no-sandbox .",
     "scan": "node -e \"require('./electron/scanner.cjs').scanNetwork().then(r => console.log(JSON.stringify(r, null, 2)))\"",
     "typecheck": "tsc --noEmit"
   },
